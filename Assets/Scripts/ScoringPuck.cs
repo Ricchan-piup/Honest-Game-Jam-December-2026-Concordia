@@ -7,6 +7,7 @@ public class ScoringPuck : MonoBehaviour
 {
     private float _animationDuration = 0.5f;
     private Rigidbody _rb;
+    public event Action OnScore;
 
     private void Start()
     {
@@ -36,6 +37,7 @@ public class ScoringPuck : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
         // play vfx or something
+        OnScore?.Invoke();
         Destroy(gameObject);
     }
 }

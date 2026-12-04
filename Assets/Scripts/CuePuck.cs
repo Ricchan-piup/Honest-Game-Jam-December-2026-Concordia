@@ -17,6 +17,9 @@ public class CuePuck : MonoBehaviour
     private float _puckVelocityMagnitude;
     private bool _pichenoteReady = true;
     
+    // Events
+    public event Action OnHoleOverLap;
+    
     void Start()
     {
         _rb = GetComponent<Rigidbody>();
