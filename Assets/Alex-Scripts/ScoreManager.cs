@@ -14,7 +14,7 @@ public class ScoreManager : MonoBehaviour
     int totalScore;
     int handMultiplier; //changes every time the hand moves forward
 
-    private const int[] startingHand = [1,1,1,1,1,1,1,1,1,2,2,3];
+    private const int[] startingHand = {1,1,1,1,1,1,1,1,1,2,2,3};
     private const int baseScore = 5;
     public enum holeType{
         moveHands,
