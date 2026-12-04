@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Hole : MonoBehaviour
@@ -12,5 +13,17 @@ public class Hole : MonoBehaviour
     void Update()
     {
         
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {   
+        if (other.CompareTag("Player"))
+        {
+        }
+
+        if (other.gameObject.CompareTag("ScoringPuck"))
+        {
+            other.GetComponentInParent<ScoringPuck>().Score(transform.position);
+        }
     }
 }

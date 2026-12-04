@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4308605572872273614}
   m_Layer: 0
   m_Name: Puck
-  m_TagString: Untagged
+  m_TagString: ScoringPuck
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -73,7 +73,7 @@ GameObject:
   - component: {fileID: 7176447346728274972}
   m_Layer: 0
   m_Name: ballCollider
-  m_TagString: Untagged
+  m_TagString: ScoringPuck
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
