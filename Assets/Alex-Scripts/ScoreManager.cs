@@ -81,7 +81,7 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    public void ScorePoints(Gameobject ball, Boolean isMultiplierHole, int holeType)
+    public void ScorePoints(Gameobject ball, bool isMultiplierHole, int holeType)
     {
         int ballNumber = ball.getBallNumber();
         ballsOnTheTable.Remove(ballNumber);
