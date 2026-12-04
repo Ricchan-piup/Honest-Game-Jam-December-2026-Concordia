@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class lineDrawer : MonoBehaviour
+public class Hole : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
