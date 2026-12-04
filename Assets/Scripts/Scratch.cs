@@ -5,15 +5,15 @@ using InputDevice = UnityEngine.XR.InputDevice;
 
 public class Scratch : MonoBehaviour
 {
-        
+    // Note: the default values for the forces are arbitrary, but they work well for now
     private Vector2 _startingPoint;
     private Vector2 _endPoint;
     private bool _drawLine;
-    [SerializeField] private float cueLineGrowingSpeed;
+    [SerializeField] private float cueLineScale = 0.005f;
     
     [SerializeField] private GameObject cueBall;
-    [SerializeField] private float pichenoteForce;
-    [SerializeField] private float pichenoteMaxForce;
+    [SerializeField] private float pichenoteForceMultiplier = 0.05f; 
+    [SerializeField] private float pichenoteMaxForce = 300f;
     private Rigidbody _ballRigidBody;
     
     
@@ -41,7 +41,7 @@ public class Scratch : MonoBehaviour
             var forceDirection = new Vector3(direction2D.x, 0, direction2D.y);
             forceDirection = Vector3.ClampMagnitude(forceDirection, pichenoteMaxForce);
             
-            _ballRigidBody.AddForce(forceDirection*pichenoteForce, ForceMode.Impulse);
+            _ballRigidBody.AddForce(forceDirection*pichenoteForceMultiplier, ForceMode.Impulse);
             _drawLine = false;
         }
         else if (Mouse.current.rightButton.wasPressedThisFrame)
@@ -61,6 +61,6 @@ public class Scratch : MonoBehaviour
         forceDirectionVector = Vector3.ClampMagnitude(forceDirectionVector, pichenoteMaxForce);
         
         //TODO: put beautiful UI here
-        Debug.DrawRay(rayOrigin, forceDirectionVector*cueLineGrowingSpeed, Color.yellow);
+        Debug.DrawRay(rayOrigin, forceDirectionVector*cueLineScale, Color.yellow);
     }
 }
