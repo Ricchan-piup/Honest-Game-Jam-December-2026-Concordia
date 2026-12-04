@@ -22,13 +22,13 @@ public class Ball : MonoBehaviour
     {
         ballNumber = ballValue;
 
-        Renderer objRenderer = GetComponent<objRenderer>();
+        Renderer objRenderer = GetComponent<Renderer>();
         if (objRenderer != null)
         {
-            objRenderer.material = materials(ballNumber-1);
+            objRenderer.material = materials[ballNumber-1];
         }
     }
 
-    int getBallNumber(){return ballNumber;}
+    public int getBallNumber(){return ballNumber;}
 
 }    

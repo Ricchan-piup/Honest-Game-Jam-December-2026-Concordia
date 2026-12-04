@@ -1,9 +1,5 @@
 using UnityEngine;
-using random;
-using System.Numerics;
-using System.Runtime.Serialization;
-using System.Security.Principal;
-using System.Reflection.Metadata;
+using System.Collections.Generic;
 
 public class ScoreManager : MonoBehaviour
 {
@@ -14,7 +10,7 @@ public class ScoreManager : MonoBehaviour
     int totalScore;
     int handMultiplier; //changes every time the hand moves forward
 
-    private const int[] startingHand = {1,1,1,1,1,1,1,1,1,2,2,3};
+    private int[] startingHand = {1,1,1,1,1,1,1,1,1,2,2,3};
     private const int baseScore = 5;
     public enum holeType{
         moveHands,
@@ -49,9 +45,8 @@ public class ScoreManager : MonoBehaviour
     void dropBall()
     {
         // add logic for when no balls left in the hand
-        Random random = new Random();
-        ballIndex = random.Next(currentHand.Count);
-        currentBall = currentHand[ballIndex];
+        int ballIndex = Random.Range(0, currentHand.Count);
+        int currentBall = currentHand[ballIndex];
         GameObject newBall = Instantiate(ballPrefab, spawnPosition, Quaternion.identity);
         newBall.init(currentBall);
         currentHand.Remove(currentBall);
@@ -81,7 +76,7 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    public void ScorePoints(Gameobject ball, bool isMultiplierHole, int holeType)
+    public void ScorePoints(GameObject ball, bool isMultiplierHole, int type)
     {
         int ballNumber = ball.getBallNumber();
         ballsOnTheTable.Remove(ballNumber);
@@ -93,19 +88,19 @@ public class ScoreManager : MonoBehaviour
             return;
         }
 
-        if (holeType = dropBall)
+        if (type == (int)holeType.dropBalls)
         {
             dropBall();
             return; //dropping a ball does not score points
         }
 
-        if (holeType = moveHands)
+        if (type == (int)holeType.moveHands)
         {
             handMultiplier += 1;
             //Add function to handle moving hands here
         }
 
-        if (holeType = placeCue)
+        if (type == (int)holeType.placeCue)
         {
             //Add function to handle placing cue here
         }
