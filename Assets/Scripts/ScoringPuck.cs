@@ -2,16 +2,37 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
+using Random = UnityEngine.Random;
 
 public class ScoringPuck : MonoBehaviour
 {
+    [SerializeField] Material[] materials;
+    [SerializeField] private float initialForceMultiplier;
+    
+    private int _puckNumber;
+    
     private float _animationDuration = 0.5f;
     private Rigidbody _rb;
-    public event Action OnScore;
+    
+    public void Init(int ballValue)
+    {
+        
+        _puckNumber = ballValue;
+        Renderer objRenderer = GetComponent<Renderer>();
+        if (objRenderer != null)
+        {
+            objRenderer.material = materials[_puckNumber-1];
+        }
+        
+        _rb = GetComponent<Rigidbody>();
+        var theta = Random.Range(0f, 2*Mathf.PI);
+        var randomForce = new Vector3(Mathf.Cos(theta), 0, Mathf.Sin(theta));
+        _rb.AddForce(randomForce*initialForceMultiplier, ForceMode.Impulse);
+    }
 
     private void Start()
     {
-        _rb = GetComponent<Rigidbody>();
+
     }
 
     public void Score(Vector3 holePosition)
@@ -37,7 +58,8 @@ public class ScoringPuck : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
         // play vfx or something
-        OnScore?.Invoke();
         Destroy(gameObject);
     }
+    
+    public int GetPuckNumber(){return _puckNumber;}
 }

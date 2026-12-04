@@ -1,18 +1,17 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Hole : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private ScoreManager.HoleType holeType;
+    [SerializeField] private bool isMultiplicator;
+    
+    [SerializeField] private UnityEvent<ScoringPuck, ScoreManager.HoleType, bool> onScore;
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        Debug.Log(holeType);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -23,7 +22,11 @@ public class Hole : MonoBehaviour
 
         if (other.gameObject.CompareTag("ScoringPuck"))
         {
-            other.GetComponentInParent<ScoringPuck>().Score(transform.position);
+            var scoringPuck = other.GetComponentInParent<ScoringPuck>();
+            onScore?.Invoke(scoringPuck, holeType, isMultiplicator);
+            scoringPuck.Score(transform.position);
         }
     }
+    
+    
 }
