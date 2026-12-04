@@ -75,7 +75,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoringPuck
   materials: []
-  initialForceMultiplier: 1
+  initialForceMultiplier: 2
 --- !u!1 &7689349833670893296
 GameObject:
   m_ObjectHideFlags: 0
