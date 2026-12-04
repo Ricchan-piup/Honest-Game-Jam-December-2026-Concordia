@@ -18,7 +18,7 @@ public class Ball : MonoBehaviour
         
     }
 
-    void init(int ballValue)
+    public void init(int ballValue)
     {
         ballNumber = ballValue;
 
@@ -30,5 +30,5 @@ public class Ball : MonoBehaviour
     }
 
     int getBallNumber(){return ballNumber;}
-    
+
 }    

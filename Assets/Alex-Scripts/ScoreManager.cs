@@ -34,7 +34,6 @@ public class ScoreManager : MonoBehaviour
 
     void InitializeRound(int ballsOnTable)
     {
-        Random random = new Random();
         for (int i=0; i<ballsOnTable; i++)
         {
             dropBall();
@@ -49,6 +48,8 @@ public class ScoreManager : MonoBehaviour
 
     void dropBall()
     {
+        // add logic for when no balls left in the hand
+        Random random = new Random();
         ballIndex = random.Next(currentHand.Count);
         currentBall = currentHand[ballIndex];
         GameObject newBall = Instantiate(ballPrefab, spawnPosition, Quaternion.identity);
