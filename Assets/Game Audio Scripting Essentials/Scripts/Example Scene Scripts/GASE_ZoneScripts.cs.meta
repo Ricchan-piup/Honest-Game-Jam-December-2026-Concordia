@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: cbd78f6fc3a412f468c4df86a314c52f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 233849
+  packageName: Game Audio Scripting Essentials
+  packageVersion: 1.1
+  assetPath: Assets/Game Audio Scripting Essentials/Scripts/Example Scene Scripts/GASE_ZoneScripts.cs
+  uploadId: 567749

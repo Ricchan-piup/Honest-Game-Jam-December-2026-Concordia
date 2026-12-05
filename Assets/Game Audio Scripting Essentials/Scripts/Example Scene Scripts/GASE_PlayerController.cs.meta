@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: cd1f9f8f1b91edc44be5db4b93f95065
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 233849
+  packageName: Game Audio Scripting Essentials
+  packageVersion: 1.1
+  assetPath: Assets/Game Audio Scripting Essentials/Scripts/Example Scene Scripts/GASE_PlayerController.cs
+  uploadId: 567749
