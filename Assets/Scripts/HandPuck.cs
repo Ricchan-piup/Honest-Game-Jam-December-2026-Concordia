@@ -10,7 +10,12 @@ public class HandPuck : MonoBehaviour
     {
         _puckNumber = ballValue;
         Renderer objRenderer = GetComponentInChildren<Renderer>();
-        objRenderer.material = materials[ballValue-1];
+        if (ballValue < 1 || ballValue > materials.Length)
+        {
+            Debug.LogError("Invalid ball value: " + ballValue);
+            objRenderer.material = materials[0]; // Default to the first material if the value is out of range
+        }
+        
 
     }
     public IEnumerator AddPuckAnimation(Vector3 targetPosition)
