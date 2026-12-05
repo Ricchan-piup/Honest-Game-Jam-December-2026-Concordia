@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class ClickObject : MonoBehaviour
 {
     private Camera _playerCamera;
-    private Clickable _currentTarget;
+    private ShopItem _currentTarget;
     [SerializeField] private LayerMask clickableItemLayer;
 
     private void Start()
@@ -13,7 +13,7 @@ public class ClickObject : MonoBehaviour
         _playerCamera = Camera.main;
     }
 
-    void Update()
+    public void HandleUpdate()
     {
         if (_currentTarget && Mouse.current.leftButton.wasPressedThisFrame)
         {
@@ -21,7 +21,7 @@ public class ClickObject : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
+    public void HandleFixedUpdate()
     {
         var direction = _playerCamera.ScreenPointToRay(Mouse.current.position.ReadValue()).direction;
         if (!Physics.Raycast(transform.position, direction, out var hitInfo, 100f, clickableItemLayer))
@@ -36,11 +36,12 @@ public class ClickObject : MonoBehaviour
         {
             if (!_currentTarget)
             {
-                _currentTarget = hitInfo.collider.GetComponent<Clickable>();
+                _currentTarget = hitInfo.collider.GetComponent<ShopItem>();
                 _currentTarget.OnHoverEnter();
             }
         }
         
 
     }
+    
 }
