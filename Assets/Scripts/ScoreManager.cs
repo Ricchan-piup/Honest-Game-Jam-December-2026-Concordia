@@ -21,16 +21,16 @@ public class ScoreManager : MonoBehaviour
         PlaceCue
     }
     
-    [SerializeField] private List<int> startingHand;
-    private List<int> _currentHand;
-    private List<int> _pucksOnTheTable;
-    private List<int> _discard;
+    [SerializeField] private List<PuckData> startingHand;
+    private List<PuckData> _currentHand;
+    private List<PuckData> _pucksOnTheTable;
+    private List<PuckData> _discard;
 
     void Start()
     {
-        _currentHand = new List<int>(startingHand);
-        _pucksOnTheTable = new List<int>();
-        _discard = new List<int>();
+        _currentHand = new List<PuckData>(startingHand);
+        _pucksOnTheTable = new List<PuckData>();
+        _discard = new List<PuckData>();
         ResetGame();
         StartCoroutine(InitializeRound());
     }
@@ -81,8 +81,8 @@ public class ScoreManager : MonoBehaviour
     public void ScorePoints(ScoringPuck puck, HoleType type, bool isMultiplierHole)
     {
         int puckNumber = puck.GetPuckValue();
-        _pucksOnTheTable.Remove(puckNumber);
-        _discard.Add(puckNumber);
+        // _pucksOnTheTable.Remove(puckNumber);
+        // _discard.Add(puckNumber);
         Debug.Log(type);
 
         if (puckNumber == 8)

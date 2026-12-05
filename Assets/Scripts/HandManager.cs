@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using TMPro;
 
 public class HandManager : MonoBehaviour
 {
@@ -16,38 +17,17 @@ public class HandManager : MonoBehaviour
 
     void Start()
     {
-        StartCoroutine(TestHandPuckSequence());
-    }
 
-    private IEnumerator TestHandPuckSequence()
-    {
-        SpawnHandPuck(1);
-        yield return new WaitForSeconds(0.5f);
-        SpawnHandPuck(1);
-        yield return new WaitForSeconds(0.5f);
-        SpawnHandPuck(3);
-        yield return new WaitForSeconds(0.5f);
-        SpawnHandPuck(3);
-        yield return new WaitForSeconds(0.5f);
-        SpawnHandPuck(2);
-        yield return new WaitForSeconds(0.5f);
-        SpawnHandPuck(3);
-        yield return new WaitForSeconds(0.5f);
-        SpawnHandPuck(1);
-        yield return new WaitForSeconds(0.5f);
-        SpawnHandPuck(3);
-        yield return new WaitForSeconds(1f);
-        RemoveHandPuck(1); //for some reason, the pucks spawned after are being lifted up when the puck disapears
     }
-
+    
     //this needs to be called every time a puck is added to the hand
-    void SpawnHandPuck(int puckValue)
+    void SpawnHandPuck(PuckData puckMat)
     {
         Vector3 position1 = new Vector3(baseXPosition, baseYPosition, baseZPosition + handPucks.Count * handPuckSpacing);
         Vector3 position2 = new Vector3(baseXPosition, finalYPosition, baseZPosition + handPucks.Count * handPuckSpacing);
         Quaternion spawnRot = Quaternion.Euler(90, 0, 0);
         HandPuck newPuck = Instantiate(handPuckPrefab, position1, spawnRot).GetComponent<HandPuck>();
-        newPuck.Init(puckValue);
+        newPuck.Init(puckMat);
         newPuck.StartCoroutine(newPuck.AddPuckAnimation(position2));
         handPucks.Add(newPuck);
     }

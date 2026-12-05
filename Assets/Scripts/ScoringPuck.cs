@@ -12,21 +12,21 @@ public class ScoringPuck : MonoBehaviour
     [SerializeField] private float initialForceMultiplier;
     
     
-    private int _puckValue;
+    private PuckData _puckValue;
     
     private float _animationDuration = 0.5f;
     private Rigidbody _rb;
     private SphereCollider _collider;
     private TextMeshPro _text;
     
-    public void Init(int puckValue)
+    public void Init(PuckData puckValue)
     {
         
         _puckValue = puckValue;
         Renderer objRenderer = GetComponent<Renderer>();
         if (objRenderer != null)
         {
-            objRenderer.material = materials[_puckValue-1];
+            objRenderer.material = materials[_puckValue.puckMat];
         }
         _rb = GetComponent<Rigidbody>();
         var theta = Random.Range(0f, 2*Mathf.PI);
@@ -34,7 +34,7 @@ public class ScoringPuck : MonoBehaviour
         _rb.AddForce(randomForce*initialForceMultiplier, ForceMode.Impulse);
 
         _text = GetComponentInChildren<TextMeshPro>();
-        _text.SetText(puckValue.ToString());
+        _text.SetText(_puckValue.puckValue.ToString());
 
         _collider = GetComponentInChildren<SphereCollider>();
     }
@@ -80,16 +80,16 @@ public class ScoringPuck : MonoBehaviour
         }
     }
     
-    public int GetPuckValue(){return _puckValue;}
+    public int GetPuckValue(){return _puckValue.puckValue;}
 
     public void SetPuckValue(int newValue)
     {
-        _puckValue = newValue;
+        _puckValue.puckValue = newValue;
     }
 
     public void IncrementPuckValue()
     {
-        SetPuckValue(++_puckValue);
-        _text.SetText(_puckValue.ToString());
+        SetPuckValue(++_puckValue.puckValue);
+        _text.SetText(_puckValue.puckValue.ToString());
     }
 }
