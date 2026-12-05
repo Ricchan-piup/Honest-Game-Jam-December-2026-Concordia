@@ -5,7 +5,7 @@ public class HandPuck : MonoBehaviour
 {
     [SerializeField] Material[] materials;
     private int _puckNumber;
-    private PuckData _puckData;
+    public PuckData _puckData;
 
     public void Init(PuckData puckData)
     {
