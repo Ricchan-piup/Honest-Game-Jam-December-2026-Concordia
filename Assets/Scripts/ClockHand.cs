@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using MoreMountains.Feedbacks;
 
 public class ClockHand : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class ClockHand : MonoBehaviour
     private BoxCollider _collider;
 
     [SerializeField] private float animationDuration;
+
+    public MMF_Player ClockFeedback;
 
     private void Awake()
     {
@@ -47,6 +50,7 @@ public class ClockHand : MonoBehaviour
     public void RotateHand()
     {
         StartCoroutine(AnimateClockHand());
+        ClockFeedback.PlayFeedbacks();
     }
     
     private IEnumerator AnimateClockHand()

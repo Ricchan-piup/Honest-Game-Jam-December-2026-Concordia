@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1571549167190417104}
   - component: {fileID: 5904723667701467319}
   - component: {fileID: 5264072130864660185}
+  - component: {fileID: 1092144290276721301}
   m_Layer: 0
   m_Name: EventManager
   m_TagString: Untagged
@@ -62,3 +63,21 @@ MonoBehaviour:
   initialPuckNumberOnTheTable: 5
   clockHand: {fileID: 0}
   startingHand: 01000000010000000100000001000000010000000100000001000000010000000100000001000000020000000200000003000000
+--- !u!114 &1092144290276721301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2858355544648246803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad5fbfaffa3294648addefe4dc0dd0da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandManager
+  handPuckPrefab: {fileID: 0}
+  baseXPosition: -1.97
+  baseYPosition: 0.14
+  finalYPosition: 0.04
+  baseZPosition: -10.07
+  handPuckSpacing: 0.08
