@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6920858474430356496}
   - component: {fileID: 4308605572872273614}
+  - component: {fileID: 4623866888472994032}
   m_Layer: 0
   m_Name: cuePuck
   m_TagString: Player
@@ -43,7 +44,7 @@ Rigidbody:
   m_GameObject: {fileID: 6835082433386442106}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 1
+  m_LinearDamping: 2
   m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -61,6 +62,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 2
+--- !u!114 &4623866888472994032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6835082433386442106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9bb343267f80448a9344b061c8fe96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CuePuck
+  visualCuePrefab: {fileID: 825495056618351756, guid: 9ccac2af74484e444874c10ad1948196, type: 3}
+  cueLineScale: 0.0005
+  pichenoteForceMultiplier: 0.05
+  pichenoteMaxForce: 300
 --- !u!1 &7689349833670893296
 GameObject:
   m_ObjectHideFlags: 0

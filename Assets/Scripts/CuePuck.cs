@@ -6,16 +6,18 @@ using InputDevice = UnityEngine.XR.InputDevice;
 public class CuePuck : MonoBehaviour
 {
     // Note: the default values for the forces are arbitrary, but they work well for now
+    [SerializeField] private GameObject visualCuePrefab;
+    private GameObject _visualCueInstance;
     private Vector2 _startingPoint;
     private Vector2 _endPoint;
     private bool _drawLine;
-    [SerializeField] private float cueLineScale = 0.005f;
-    
+    [SerializeField] private float cueLineScale = 0.0005f;
     [SerializeField] private float pichenoteForceMultiplier = 0.05f; 
     [SerializeField] private float pichenoteMaxForce = 300f;
     private Rigidbody _rb;
     private float _puckVelocityMagnitude;
     private bool _pichenoteReady = true;
+    
     
     // Events
     void Start()
@@ -37,14 +39,19 @@ public class CuePuck : MonoBehaviour
         {
             _drawLine = true;
             _startingPoint = Mouse.current.position.ReadValue();
+            //TODO: put beautiful UI here
+            if (_visualCueInstance) return;
+            _visualCueInstance = Instantiate(visualCuePrefab, transform.position, Quaternion.identity);
         }
         else if (_drawLine && Mouse.current.leftButton.wasReleasedThisFrame)
         {
             Pichetone();
+            Destroy(_visualCueInstance);
         }
         else if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             _drawLine = false;
+            Destroy(_visualCueInstance);
         }
     }
     
@@ -78,8 +85,10 @@ public class CuePuck : MonoBehaviour
         var forceDirectionVector = new Vector3(direction2D.x, 0, direction2D.y);
         forceDirectionVector = Vector3.ClampMagnitude(forceDirectionVector, pichenoteMaxForce);
         
-        //TODO: put beautiful UI here
-        Debug.DrawRay(rayOrigin, forceDirectionVector*cueLineScale, Color.yellow);
+        if (!_visualCueInstance) return;
+        _visualCueInstance.transform.SetPositionAndRotation(transform.position, Quaternion.LookRotation(forceDirectionVector));
+        _visualCueInstance.transform.localScale = new Vector3(0.2f, 0.2f,
+            forceDirectionVector.magnitude * cueLineScale);
     }
 
     private void Pichetone()

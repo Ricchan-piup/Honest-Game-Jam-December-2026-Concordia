@@ -79,7 +79,7 @@ public class ScoreManager : MonoBehaviour
 
     public void ScorePoints(ScoringPuck puck, HoleType type, bool isMultiplierHole)
     {
-        int puckNumber = puck.GetPuckNumber();
+        int puckNumber = puck.GetPuckValue();
         _pucksOnTheTable.Remove(puckNumber);
         _discard.Add(puckNumber);
         Debug.Log(type);
