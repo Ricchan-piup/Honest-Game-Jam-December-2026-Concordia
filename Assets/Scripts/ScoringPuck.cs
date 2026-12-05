@@ -12,7 +12,7 @@ public class ScoringPuck : MonoBehaviour
     [SerializeField] private float initialForceMultiplier;
     
     
-    private PuckData _puckValue;
+    public PuckData _puckValue;
     
     private float _animationDuration = 0.5f;
     private Rigidbody _rb;

@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Events;
+
 
 public class ScoreManager : MonoBehaviour
 {
@@ -8,7 +10,10 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private Vector3 spawnPosition = new Vector3 (0f, 1f, 0f);
     [SerializeField] private int initialPuckNumberOnTheTable;
     [SerializeField] private ClockHand clockHand;
-        
+    
+    [SerializeField] private UnityEvent<PuckData> goToHand;
+    [SerializeField] private UnityEvent<PuckData> removeFromHand;
+    
     private int _scratches;
     private int _roundScore;
     private int _totalScore;
@@ -24,13 +29,13 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private List<PuckData> startingHand;
     private List<PuckData> _currentHand;
     private List<PuckData> _pucksOnTheTable;
-    private List<PuckData> _discard;
+    // private List<PuckData> _discard;
 
     void Start()
     {
         _currentHand = new List<PuckData>(startingHand);
         _pucksOnTheTable = new List<PuckData>();
-        _discard = new List<PuckData>();
+        // _discard = new List<PuckData>();
         ResetGame();
         StartCoroutine(InitializeRound());
     }
@@ -53,7 +58,15 @@ public class ScoreManager : MonoBehaviour
         // Debug.Log(newPuck.GetComponent<ScoringPuck>());
         newPuck.Init(currentPuck);
         _currentHand.Remove(currentPuck);
+        removeFromHand.Invoke(currentPuck);
         _pucksOnTheTable.Add(currentPuck);
+    }
+
+    private void CapturePuck(PuckData puck)
+    {
+        _currentHand.Add(puck);
+        _pucksOnTheTable.Remove(puck);
+        goToHand.Invoke(puck);
     }
 
     private void ResetGame()
@@ -71,11 +84,11 @@ public class ScoreManager : MonoBehaviour
         _roundScore = 0;
         _scratches = 0;
         _handMultiplier = 2;
-        foreach (var puck in _discard)
-        {
-            _currentHand.Add(puck);
-            _discard.Remove(puck);
-        }
+        // foreach (var puck in _discard)
+        // {
+        //     _currentHand.Add(puck);
+        //     _discard.Remove(puck);
+        // }
     }
 
     public void ScorePoints(ScoringPuck puck, HoleType type, bool isMultiplierHole)
@@ -117,9 +130,13 @@ public class ScoreManager : MonoBehaviour
         } else {
             tempScore = puckNumber;
         }
-
+        
+        CapturePuck(puck._puckValue);
+        
         _totalScore += tempScore;
         _roundScore += tempScore;
+        
+        
     }
     
 }

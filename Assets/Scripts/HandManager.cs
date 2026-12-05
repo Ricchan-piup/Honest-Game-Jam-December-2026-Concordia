@@ -21,7 +21,7 @@ public class HandManager : MonoBehaviour
     }
     
     //this needs to be called every time a puck is added to the hand
-    void SpawnHandPuck(PuckData puckMat)
+    public void SpawnHandPuck(PuckData puckMat)
     {
         Vector3 position1 = new Vector3(baseXPosition, baseYPosition, baseZPosition + handPucks.Count * handPuckSpacing);
         Vector3 position2 = new Vector3(baseXPosition, finalYPosition, baseZPosition + handPucks.Count * handPuckSpacing);
@@ -33,25 +33,19 @@ public class HandManager : MonoBehaviour
     }
 
     //this needs to be called every time a puck is removed from the hand
-    void RemoveHandPuck(int index)
+    public void RemoveHandPuck(PuckData puckMat)
     {
-        if (index >= 0 && index < handPucks.Count)
+        HandPuck puckToRemove;
+        for (int i = 0; i < handPucks.Count; i++)
         {
-            HandPuck puckToRemove = handPucks[index];
-            handPucks.RemoveAt(index);
-
-            //removes the puck from the hand
-            puckToRemove.StartCoroutine(puckToRemove.RemovePuckAnimation());
-            for (int i = index; i < handPucks.Count; i++)
+            if (handPucks[i]._puckData == puckMat)
             {
-                //sets new position for the pucks that are still in the hand
+                puckToRemove = handPucks[i];
                 Vector3 newPosition = new Vector3(baseXPosition, finalYPosition, baseZPosition + i * handPuckSpacing);
                 handPucks[i].StartCoroutine(handPucks[i].PuckGoDownAnimation(newPosition));
+                handPucks.RemoveAt(i);
+                break;
             }
-        }
-        else
-        {
-            Debug.LogWarning("Index out of range when trying to remove hand puck.");
         }
     }
 
