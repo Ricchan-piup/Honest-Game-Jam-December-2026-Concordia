@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using Random = UnityEngine.Random;
@@ -9,25 +10,28 @@ public class ScoringPuck : MonoBehaviour
     [SerializeField] Material[] materials;
     [SerializeField] private float initialForceMultiplier;
     
-    private int _puckNumber;
+    private int _puckValue;
     
     private float _animationDuration = 0.5f;
     private Rigidbody _rb;
+    private TextMeshPro _text;
     
-    public void Init(int ballValue)
+    public void Init(int puckValue)
     {
         
-        _puckNumber = ballValue;
+        _puckValue = puckValue;
         Renderer objRenderer = GetComponent<Renderer>();
         if (objRenderer != null)
         {
-            objRenderer.material = materials[_puckNumber-1];
+            objRenderer.material = materials[_puckValue-1];
         }
-        
         _rb = GetComponent<Rigidbody>();
         var theta = Random.Range(0f, 2*Mathf.PI);
         var randomForce = new Vector3(Mathf.Cos(theta), 0, Mathf.Sin(theta));
         _rb.AddForce(randomForce*initialForceMultiplier, ForceMode.Impulse);
+
+        _text = GetComponentInChildren<TextMeshPro>();
+        _text.SetText(puckValue.ToString());
     }
 
     private void Start()
@@ -60,6 +64,15 @@ public class ScoringPuck : MonoBehaviour
         // play vfx or something
         Destroy(gameObject);
     }
-    
-    public int GetPuckNumber(){return _puckNumber;}
+    public int GetPuckValue(){return _puckValue;}
+
+    public void SetPuckValue(int newValue)
+    {
+        _puckValue = newValue;
+    }
+
+    public void IncrementPuckValue()
+    {
+        SetPuckValue(++_puckValue);
+    }
 }
