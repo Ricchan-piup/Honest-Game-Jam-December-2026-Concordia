@@ -67,7 +67,7 @@ public class ClockHand : MonoBehaviour
         while (progress < 1)
         {
             var currentY = transform.rotation.eulerAngles.y;
-            // if multiple instances of this coroutine are running at once, wait until the first that started finishes
+            // if multiple instances of this coroutine are running at once, busy wait until the first that started finishes
             if (currentY < startRotationY-0.01f)
             {
                 Debug.Log("waiting!");
