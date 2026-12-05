@@ -31,6 +31,8 @@ public class ClockHand : MonoBehaviour
         }
         _currentHole = holes.First();
         _currentHole.SetIsMultiplier(true);
+
+        Debug.Log(System.Environment.GetEnvironmentVariable("PATH"));
     }
 
     // Update is called once per frame
