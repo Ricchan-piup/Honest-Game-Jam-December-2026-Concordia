@@ -7,6 +7,8 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private GameObject puckPrefab;
     [SerializeField] private Vector3 spawnPosition = new Vector3 (0f, 1f, 0f);
     [SerializeField] private int initialPuckNumberOnTheTable;
+    [SerializeField] private ClockHand clockHand;
+        
     private int _scratches;
     private int _roundScore;
     private int _totalScore;
@@ -24,7 +26,6 @@ public class ScoreManager : MonoBehaviour
     private List<int> _pucksOnTheTable;
     private List<int> _discard;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _currentHand = new List<int>(startingHand);
@@ -100,8 +101,8 @@ public class ScoreManager : MonoBehaviour
         if (type == HoleType.MoveHands)
         {
             _handMultiplier += 1;
+            clockHand.RotateHand();
             Debug.Log("handMultiplier");
-            //Add function to handle moving hands here
         }
 
         if (type == HoleType.PlaceCue)
