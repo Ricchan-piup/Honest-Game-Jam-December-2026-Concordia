@@ -45,7 +45,7 @@ public class HandManager : MonoBehaviour
     {
         Vector3 position1 = new Vector3(baseXPosition, baseYPosition, baseZPosition + handPucks.Count * handPuckSpacing);
         Vector3 position2 = new Vector3(baseXPosition, finalYPosition, baseZPosition + handPucks.Count * handPuckSpacing);
-        Quaternion spawnRot = Quaternion.Euler(0, 90, 0);
+        Quaternion spawnRot = Quaternion.Euler(90, 0, 0);
         HandPuck newPuck = Instantiate(handPuckPrefab, position1, spawnRot).GetComponent<HandPuck>();
         newPuck.Init(puckValue);
         newPuck.StartCoroutine(newPuck.AddPuckAnimation(position2));
