@@ -567,6 +567,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &407374128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 825495056618351756, guid: 5d65b4178a5e2ef4193c6eea64168879, type: 3}
+  m_PrefabInstance: {fileID: 549859763}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &407374130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 407374128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460dedd315a26f749990e0c53aab8c48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &438608573
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,6 +777,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 825495056618351756, guid: 5d65b4178a5e2ef4193c6eea64168879, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 407374130}
     - targetCorrespondingSourceObject: {fileID: 7575856218868526899, guid: 5d65b4178a5e2ef4193c6eea64168879, type: 3}
       insertIndex: -1
       addedObject: {fileID: 786577226}
@@ -1040,6 +1060,14 @@ PrefabInstance:
     - target: {fileID: 4308605572872273614, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
       propertyPath: m_LinearDamping
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4623866888472994032, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
+      propertyPath: cueLineScale
+      value: 0.0001
+      objectReference: {fileID: 0}
+    - target: {fileID: 4623866888472994032, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
+      propertyPath: visualCueWidth
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 4623866888472994032, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
       propertyPath: pichenoteMaxForce
