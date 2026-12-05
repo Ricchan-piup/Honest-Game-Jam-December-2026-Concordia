@@ -1883,6 +1883,8 @@ GameObject:
   - component: {fileID: 606681795}
   - component: {fileID: 606681794}
   - component: {fileID: 606681790}
+  - component: {fileID: 606681797}
+  - component: {fileID: 606681796}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2079,6 +2081,36 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &606681796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606681789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 855b78daa215c83498be578ce675e810, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  tableCamera: {fileID: 1871904772}
+  playerPuck: {fileID: 1116816820}
+  changeView: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &606681797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606681789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2be3879ec9c89c64f88a5c32baecb5d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClickObject
+  clickableItemLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &613110800
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3623,6 +3655,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 706ff35422526ea48b384e837b41963b, type: 3}
   m_PrefabInstance: {fileID: 1047350212}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1116816820 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4623866888472994032, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
+  m_PrefabInstance: {fileID: 190738683}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9bb343267f80448a9344b061c8fe96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CuePuck
 --- !u!1001 &1278913412
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3921,6 +3964,58 @@ PrefabInstance:
       propertyPath: startingHand.Array.data[4].puckValue
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: goToHand.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: removeFromHand.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: goToHand.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1413973316}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: goToHand.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: goToHand.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SpawnHandPuck
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: removeFromHand.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: removeFromHand.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1413973316}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: removeFromHand.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: removeFromHand.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RemoveHandPuck
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: goToHand.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: HandManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: removeFromHand.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: HandManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: goToHand.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: removeFromHand.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3942,6 +4037,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1571549167190417104, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
   m_PrefabInstance: {fileID: 1413973311}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1413973316 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1092144290276721301, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+  m_PrefabInstance: {fileID: 1413973311}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad5fbfaffa3294648addefe4dc0dd0da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandManager
 --- !u!1 &1468427851
 GameObject:
   m_ObjectHideFlags: 0
