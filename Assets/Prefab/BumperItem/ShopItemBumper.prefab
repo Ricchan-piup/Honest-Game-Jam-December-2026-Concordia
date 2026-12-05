@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Clickable
   placeableItemPreview: {fileID: 2458885583330052046, guid: 7b41fc80ca52f18488c3a8c9dbd7addc, type: 3}
-  itemName: Sphere
+  itemName: Bumper
   hoverScale: 1.5
   onClick:
     m_PersistentCalls:
