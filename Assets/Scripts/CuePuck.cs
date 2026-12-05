@@ -6,18 +6,21 @@ using InputDevice = UnityEngine.XR.InputDevice;
 public class CuePuck : MonoBehaviour
 {
     // Note: the default values for the forces are arbitrary, but they work well for now
+    [Header("Visual Cue settings")]
     [SerializeField] private GameObject visualCuePrefab;
+    [SerializeField, Range(0f, 0.2f)] private float visualCueWidth = 0.2f;
+    [SerializeField] private float cueLineScale = 0.0005f;
     private GameObject _visualCueInstance;
     private Vector2 _startingPoint;
     private Vector2 _endPoint;
     private bool _drawLine;
-    [SerializeField] private float cueLineScale = 0.0005f;
+    
+    [Header("Pichenote Settings")]
     [SerializeField] private float pichenoteForceMultiplier = 0.05f; 
     [SerializeField] private float pichenoteMaxForce = 300f;
     private Rigidbody _rb;
     private float _puckVelocityMagnitude;
     private bool _pichenoteReady = true;
-    
     
     // Events
     void Start()
@@ -80,14 +83,13 @@ public class CuePuck : MonoBehaviour
     private void DrawCueLine()
     {
         _endPoint = Mouse.current.position.ReadValue();
-        var direction2D =  _startingPoint - _endPoint;
-        var rayOrigin = transform.position;
-        var forceDirectionVector = new Vector3(direction2D.x, 0, direction2D.y);
+        var directionScreenSpace2D =  _startingPoint - _endPoint;
+        var forceDirectionVector = new Vector3(directionScreenSpace2D.x, 0, directionScreenSpace2D.y);
         forceDirectionVector = Vector3.ClampMagnitude(forceDirectionVector, pichenoteMaxForce);
         
         if (!_visualCueInstance) return;
         _visualCueInstance.transform.SetPositionAndRotation(transform.position, Quaternion.LookRotation(forceDirectionVector));
-        _visualCueInstance.transform.localScale = new Vector3(0.2f, 0.2f,
+        _visualCueInstance.transform.localScale = new Vector3(visualCueWidth, 1f,
             forceDirectionVector.magnitude * cueLineScale);
     }
 
