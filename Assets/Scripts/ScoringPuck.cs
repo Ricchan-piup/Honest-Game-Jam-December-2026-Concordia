@@ -74,5 +74,6 @@ public class ScoringPuck : MonoBehaviour
     public void IncrementPuckValue()
     {
         SetPuckValue(++_puckValue);
+        _text.SetText(_puckValue.ToString());
     }
 }

@@ -17,9 +17,9 @@ public class ClockHand : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // if (other.CompareTag("ScoringPuck"))
-        // {
-        //     other.GetComponent<ScoringPuck>().SetPuckValue;
-        // }
+        if (other.CompareTag("ScoringPuck"))
+        {
+            other.GetComponent<ScoringPuck>().IncrementPuckValue();
+        }
     }
 }
