@@ -74,7 +74,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb735676cb795854f86f3f2c957c99f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoringPuck
-  materials: []
+  materials:
+  - {fileID: 2100000, guid: e0ac5c0068787d24a9e2ad66963e8307, type: 2}
+  - {fileID: 2100000, guid: 4fdf4d4eb71316640bd04cb1241ac29a, type: 2}
+  - {fileID: 2100000, guid: 4e1717c9fd751374881e99dfc7b2d684, type: 2}
+  - {fileID: 2100000, guid: 0e2827f01ddf97b489d0a01d4efb0c3a, type: 2}
+  - {fileID: 2100000, guid: 3d3ae017548caec43956e54e42bc1eac, type: 2}
+  - {fileID: 2100000, guid: 72a3234ecf2bba142b289191b41bc4fb, type: 2}
+  - {fileID: 2100000, guid: 5b3fa4b905d6a2940be4160d992c48e2, type: 2}
+  - {fileID: 2100000, guid: 2e4db0c851b434d41956f0d9a6fcf069, type: 2}
+  - {fileID: 2100000, guid: 3e353f669714f984eab5ed5b6c2e8fca, type: 2}
+  - {fileID: 2100000, guid: aa9c741b1d7c59547afc393463e11155, type: 2}
+  - {fileID: 2100000, guid: fcf9be07ea1e21042a088e5887390f93, type: 2}
+  - {fileID: 2100000, guid: 36cc953c30658614a85bd5b81006eb7c, type: 2}
+  - {fileID: 2100000, guid: acf68e1e777e3a54c932be53fc2bdc2b, type: 2}
+  - {fileID: 2100000, guid: a9fba2e47c96d894faf4c75f0834f79a, type: 2}
+  - {fileID: 2100000, guid: 2037e13fc9c6eb444b76b372b5d9d05e, type: 2}
   initialForceMultiplier: 2
 --- !u!1 &7689349833670893296
 GameObject:

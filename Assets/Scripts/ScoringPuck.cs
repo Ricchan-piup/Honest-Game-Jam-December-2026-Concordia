@@ -18,11 +18,10 @@ public class ScoringPuck : MonoBehaviour
     {
         
         _puckNumber = ballValue;
-        Renderer objRenderer = GetComponent<Renderer>();
-        if (objRenderer != null)
-        {
-            objRenderer.material = materials[_puckNumber-1];
-        }
+
+        Renderer objRenderer = GetComponentInChildren<Renderer>();
+        objRenderer.material = materials[_puckNumber-1];
+        
         
         _rb = GetComponent<Rigidbody>();
         var theta = Random.Range(0f, 2*Mathf.PI);
