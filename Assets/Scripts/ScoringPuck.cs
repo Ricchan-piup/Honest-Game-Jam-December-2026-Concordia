@@ -10,10 +10,12 @@ public class ScoringPuck : MonoBehaviour
     [SerializeField] Material[] materials;
     [SerializeField] private float initialForceMultiplier;
     
+    
     private int _puckValue;
     
     private float _animationDuration = 0.5f;
     private Rigidbody _rb;
+    private SphereCollider _collider;
     private TextMeshPro _text;
     
     public void Init(int puckValue)
@@ -32,6 +34,8 @@ public class ScoringPuck : MonoBehaviour
 
         _text = GetComponentInChildren<TextMeshPro>();
         _text.SetText(puckValue.ToString());
+
+        _collider = GetComponentInChildren<SphereCollider>();
     }
 
     private void Start()
@@ -42,6 +46,7 @@ public class ScoringPuck : MonoBehaviour
     public void Score(Vector3 holePosition)
     {
         // increase point
+        _collider.enabled = false;
         StartCoroutine(ScoreAnimation(holePosition));
         // spawn new puck with game manager
     }
