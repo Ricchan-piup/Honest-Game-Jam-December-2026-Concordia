@@ -42,9 +42,6 @@ public class CuePuck : MonoBehaviour
         {
             _drawLine = true;
             _startingPoint = Mouse.current.position.ReadValue();
-            //TODO: put beautiful UI here
-            if (_visualCueInstance) return;
-            _visualCueInstance = Instantiate(visualCuePrefab, transform.position, Quaternion.identity);
         }
         else if (_drawLine && Mouse.current.leftButton.wasReleasedThisFrame)
         {
@@ -86,8 +83,12 @@ public class CuePuck : MonoBehaviour
         var directionScreenSpace2D =  _startingPoint - _endPoint;
         var forceDirectionVector = new Vector3(directionScreenSpace2D.x, 0, directionScreenSpace2D.y);
         forceDirectionVector = Vector3.ClampMagnitude(forceDirectionVector, pichenoteMaxForce);
-        
-        if (!_visualCueInstance) return;
+
+        if (!_visualCueInstance)
+        {
+            if (_visualCueInstance) return;
+            _visualCueInstance = Instantiate(visualCuePrefab, transform.position, Quaternion.identity);
+        }
         _visualCueInstance.transform.SetPositionAndRotation(transform.position, Quaternion.LookRotation(forceDirectionVector));
         _visualCueInstance.transform.localScale = new Vector3(visualCueWidth, 1f,
             forceDirectionVector.magnitude * cueLineScale);
