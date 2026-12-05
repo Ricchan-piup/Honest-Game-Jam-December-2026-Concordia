@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using MoreMountains.Feedbacks;
 
 public class ClockHand : MonoBehaviour
 {
@@ -14,11 +15,13 @@ public class ClockHand : MonoBehaviour
 
     [SerializeField] private float animationDuration;
 
+    public MMF_Player ClockFeedback;
+
     private void Awake()
     {
         _collider = GetComponentInChildren<BoxCollider>();  
-        Debug.Log(_collider);
-        _collider.enabled = false;
+        // Debug.Log(_collider);
+        // _collider.enabled = false;
     }
 
     void Start()
@@ -29,6 +32,8 @@ public class ClockHand : MonoBehaviour
         }
         _currentHole = holes.First();
         _currentHole.SetIsMultiplier(true);
+
+        Debug.Log(System.Environment.GetEnvironmentVariable("PATH"));
     }
 
     // Update is called once per frame
@@ -37,17 +42,12 @@ public class ClockHand : MonoBehaviour
         
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("ScoringPuck"))
-        {
-            other.GetComponentInParent<ScoringPuck>().IncrementPuckValue();
-        }
-    }
+
 
     public void RotateHand()
     {
         StartCoroutine(AnimateClockHand());
+        ClockFeedback.PlayFeedbacks();
     }
     
     private IEnumerator AnimateClockHand()
@@ -58,6 +58,8 @@ public class ClockHand : MonoBehaviour
         _currentHole = holes.ElementAt(nextHoleID);
         var progress = 0f;
         var currentRotationY = transform.rotation.eulerAngles.y;
+        _currentHole.SetIsMultiplier(false);
+        // _collider.enabled = true;
         
         while (progress < 1)
         {
@@ -69,7 +71,7 @@ public class ClockHand : MonoBehaviour
         }
         
         _currentHole.SetIsMultiplier(true);
-        _collider.enabled = false;
+        // _collider.enabled = false;
     }
 
     private void UpdateNextRotation()

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
@@ -53,7 +54,7 @@ public class ScoringPuck : MonoBehaviour
 
     /**
      * Temporary Animation
-     */    
+     */ 
     private IEnumerator ScoreAnimation(Vector3 holePosition)
     {
         var startScale = transform.localScale;
@@ -69,6 +70,16 @@ public class ScoringPuck : MonoBehaviour
         // play vfx or something
         Destroy(gameObject);
     }
+    
+    private void OnTriggerEnter(Collider other)
+    {
+        // Debug.Log(other.tag);
+        if (other.CompareTag("ClockHand"))
+        {
+            IncrementPuckValue();
+        }
+    }
+    
     public int GetPuckValue(){return _puckValue;}
 
     public void SetPuckValue(int newValue)
