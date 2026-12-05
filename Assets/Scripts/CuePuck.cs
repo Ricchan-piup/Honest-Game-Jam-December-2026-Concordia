@@ -29,7 +29,7 @@ public class CuePuck : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    public void HandleUpdate()
     {
         if (Mouse.current == null)
         {
@@ -55,7 +55,7 @@ public class CuePuck : MonoBehaviour
         }
     }
     
-    private void FixedUpdate()
+    public void HandleFixedUpdate()
     {
         if (!_pichenoteReady)
         {
