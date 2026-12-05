@@ -10,6 +10,7 @@ public class ClockHand : MonoBehaviour
     [SerializeField] private List<Hole> holes;
     private Hole _currentHole;
     private BoxCollider _collider;
+    private Quaternion _nextRotation;
 
     [SerializeField] private float animationDuration;
 
@@ -51,10 +52,12 @@ public class ClockHand : MonoBehaviour
     
     private IEnumerator AnimateClockHand()
     {
+        _collider.enabled = true;
+        _currentHole.SetIsMultiplier(false);
+        var nextHoleID = (_currentHole.GetHoleID() + 1) % holes.Count;
+        _currentHole = holes.ElementAt(nextHoleID);
         var progress = 0f;
         var currentRotationY = transform.rotation.eulerAngles.y;
-        _currentHole.SetIsMultiplier(false);
-        _collider.enabled = true;
         
         while (progress < 1)
         {
@@ -65,10 +68,16 @@ public class ClockHand : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
         
-        var nextHoleID = (_currentHole.GetHoleID() + 1) % holes.Count;
-        _currentHole = holes.ElementAt(nextHoleID);
         _currentHole.SetIsMultiplier(true);
         _collider.enabled = false;
+    }
+
+    private void UpdateNextRotation()
+    {
+        var currentRotationY = transform.rotation.eulerAngles.y;
+
+        var newRotationY = Mathf.Lerp(currentRotationY, currentRotationY+60, progress);
+        var newRotation = Quaternion.Euler(transform.rotation.x, newRotationY, transform.rotation.z);
     }
     
 }
