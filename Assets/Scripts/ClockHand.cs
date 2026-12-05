@@ -58,7 +58,6 @@ public class ClockHand : MonoBehaviour
         _currentHole = holes.ElementAt(nextHoleID);
         var progress = 0f;
         var currentRotationY = transform.rotation.eulerAngles.y;
-        _currentHole.SetIsMultiplier(false);
         // _collider.enabled = true;
         
         while (progress < 1)
@@ -76,10 +75,10 @@ public class ClockHand : MonoBehaviour
 
     private void UpdateNextRotation()
     {
-        var currentRotationY = transform.rotation.eulerAngles.y;
-
-        var newRotationY = Mathf.Lerp(currentRotationY, currentRotationY+60, progress);
-        var newRotation = Quaternion.Euler(transform.rotation.x, newRotationY, transform.rotation.z);
+        // var currentRotationY = transform.rotation.eulerAngles.y;
+        // v
+        // var newRotationY = Mathf.Lerp(currentRotationY, currentRotationY+60, progress);
+        // var newRotation = Quaternion.Euler(transform.rotation.x, newRotationY, transform.rotation.z);
     }
     
 }
