@@ -1,11 +1,15 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine.Events;
+using Random = UnityEngine.Random;
 
 
 public class ScoreManager : MonoBehaviour
 {
+    [SerializeField] private TextMeshPro uiText;
     [SerializeField] private GameObject puckPrefab;
     [SerializeField] private Vector3 spawnPosition = new Vector3 (0f, 1f, 0f);
     [SerializeField] private int initialPuckNumberOnTheTable;
@@ -77,6 +81,7 @@ public class ScoreManager : MonoBehaviour
         }
         _totalScore = 0;
         ResetRound();
+        UpdateScore();
     }
 
     private void ResetRound()
@@ -136,7 +141,11 @@ public class ScoreManager : MonoBehaviour
         _totalScore += tempScore;
         _roundScore += tempScore;
         
-        
+        UpdateScore();
     }
-    
+
+    private void UpdateScore()
+    {
+        uiText.text = _totalScore.ToString();
+    }
 }
