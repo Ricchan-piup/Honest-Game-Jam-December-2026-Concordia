@@ -60,14 +60,14 @@ public class CuePuck : MonoBehaviour
         if (!_pichenoteReady)
         {
             // can't check for 0 value because it's a float
-            if (_rb.linearVelocity.magnitude < 0.0001f)
+            if (_rb.linearVelocity.magnitude < 0.3f)
             {
                 _pichenoteReady = true;
                 Debug.Log("Puck stopped moving!");
             }
         }
         // check if the puck can be pichenoted again
-        if (_pichenoteReady && _rb.linearVelocity.magnitude > 0.0001f)
+        if (_pichenoteReady && _rb.linearVelocity.magnitude > 0.3f)
         {
             _pichenoteReady = false;
             Debug.Log("Puck Started moving!");
