@@ -5,14 +5,15 @@ public class HandPuck : MonoBehaviour
 {
     [SerializeField] Material[] materials;
     private int _puckNumber;
+    public PuckData _puckData;
 
-    public void Init(int ballValue)
+    public void Init(PuckData puckData)
     {
-        _puckNumber = ballValue;
+        _puckData = puckData;
         Renderer objRenderer = GetComponentInChildren<Renderer>();
-        if (ballValue < 1 || ballValue > materials.Length)
+        if (puckData.puckMat < 1 || puckData.puckMat > materials.Length - 1)
         {
-            Debug.LogError("Invalid ball value: " + ballValue);
+            Debug.LogError("Invalid ball value: " + puckData.puckMat);
             objRenderer.material = materials[0]; // Default to the first material if the value is out of range
         }
         

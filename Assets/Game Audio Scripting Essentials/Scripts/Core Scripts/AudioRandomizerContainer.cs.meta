@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 94ee00c9f24b3bc44976a64350dcfbd6
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 233849
+  packageName: Game Audio Scripting Essentials
+  packageVersion: 1.1
+  assetPath: Assets/Game Audio Scripting Essentials/Scripts/Core Scripts/AudioRandomizerContainer.cs
+  uploadId: 567749
