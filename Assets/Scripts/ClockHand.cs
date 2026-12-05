@@ -19,8 +19,8 @@ public class ClockHand : MonoBehaviour
     private void Awake()
     {
         _collider = GetComponentInChildren<BoxCollider>();  
-        Debug.Log(_collider);
-        _collider.enabled = false;
+        // Debug.Log(_collider);
+        // _collider.enabled = false;
     }
 
     void Start()
@@ -41,13 +41,7 @@ public class ClockHand : MonoBehaviour
         
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("ScoringPuck"))
-        {
-            other.GetComponentInParent<ScoringPuck>().IncrementPuckValue();
-        }
-    }
+
 
     public void RotateHand()
     {
@@ -60,7 +54,7 @@ public class ClockHand : MonoBehaviour
         var progress = 0f;
         var currentRotationY = transform.rotation.eulerAngles.y;
         _currentHole.SetIsMultiplier(false);
-        _collider.enabled = true;
+        // _collider.enabled = true;
         
         while (progress < 1)
         {
@@ -74,7 +68,7 @@ public class ClockHand : MonoBehaviour
         var nextHoleID = (_currentHole.GetHoleID() + 1) % holes.Count;
         _currentHole = holes.ElementAt(nextHoleID);
         _currentHole.SetIsMultiplier(true);
-        _collider.enabled = false;
+        // _collider.enabled = false;
     }
     
 }
