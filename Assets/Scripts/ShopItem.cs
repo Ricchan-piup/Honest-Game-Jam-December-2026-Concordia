@@ -1,14 +1,19 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-public class Clickable : MonoBehaviour
+public class ShopItem : MonoBehaviour
 {
+    [SerializeField] private GameObject placeableItemPreview;
     [SerializeField] private String itemName;
     [SerializeField] private float hoverScale;
     private Transform _meshTransform;
     private float _initialScale;
+    
+
+    [SerializeField] private UnityEvent<GameObject> onClick;
 
     public void Start()
     {
@@ -19,21 +24,20 @@ public class Clickable : MonoBehaviour
     
     public void OnHoverEnter()
     {
-        Debug.Log("Hover enter " + itemName);
         StopAllCoroutines();
         StartCoroutine(HoverAnimation(_meshTransform.localScale.x, hoverScale));
     }
 
     public void OnHoverExit()
     {
-        Debug.Log("Hover exit " + itemName);
         StopAllCoroutines();
         StartCoroutine(HoverAnimation(_meshTransform.localScale.x, _initialScale));
     }
     
     public void OnClick()
-    {
-        Debug.Log("Item clicked " + itemName);
+    {   
+        Debug.Log(placeableItemPreview);
+        onClick?.Invoke(placeableItemPreview);
     }
 
     private IEnumerator HoverAnimation(float initialScale, float targetScale)
