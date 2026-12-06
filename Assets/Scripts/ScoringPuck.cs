@@ -38,6 +38,7 @@ public class ScoringPuck : MonoBehaviour
         _text.SetText(_puckValue.puckValue.ToString());
 
         _collider = GetComponentInChildren<SphereCollider>();
+        StartCoroutine(SetUpConstraints());
     }
 
     private void Start()
@@ -100,5 +101,16 @@ public class ScoringPuck : MonoBehaviour
     {
         SetPuckValue(++_puckValue.puckValue);
         _text.SetText(_puckValue.puckValue.ToString());
+    }
+
+    private IEnumerator SetUpConstraints()
+    {
+        // busy wait until the puck is grounded
+        while (transform.position.y > -0.125)
+        {
+            yield return new WaitForSeconds(0.1f);
+        }
+        yield return new WaitForSeconds(0.1f);
+        _rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotation;
     }
 }

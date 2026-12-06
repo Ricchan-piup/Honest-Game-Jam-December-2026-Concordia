@@ -751,7 +751,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4308605572872273614, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
       propertyPath: m_Constraints
-      value: 112
+      value: 116
       objectReference: {fileID: 0}
     - target: {fileID: 4308605572872273614, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
       propertyPath: m_LinearDamping
@@ -5602,7 +5602,7 @@ PrefabInstance:
       objectReference: {fileID: 1278913413}
     - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: spawnPosition.y
-      value: 0.5
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: gameOverBackground

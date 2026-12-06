@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
-using Microsoft.Unity.VisualStudio.Editor;
 using TMPro;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
@@ -51,8 +50,8 @@ public class ScoreManager : MonoBehaviour
         ResetGame();
         StartCoroutine(InitializeRound());
         
-        _timeBeforeGameOver = 1f;
-        _gameOverTimer = 1f;
+        _timeBeforeGameOver = 2f;
+        _gameOverTimer = 2f;
     }
 
     private IEnumerator InitializeRound()
@@ -66,14 +65,16 @@ public class ScoreManager : MonoBehaviour
 
     public bool CheckGameOver()
     {
-        Debug.Log(_pucksOnTheTable.Count);
         if (_gameOverTimer < 0f)
         {
             gameOverBackground.gameObject.SetActive(true);
             return true;
         }
         
-        if (_pucksOnTheTable.Count == 0) _gameOverTimer -= Time.fixedDeltaTime;
+        if (_pucksOnTheTable.Count == 0)
+        {
+            _gameOverTimer -= Time.fixedDeltaTime;
+        }
         else
         {
             _gameOverTimer = _timeBeforeGameOver;
@@ -128,9 +129,7 @@ public class ScoreManager : MonoBehaviour
     public void ScorePoints(ScoringPuck puck, HoleType type, bool isMultiplierHole)
     {
         int puckNumber = puck.GetPuckValue();
-        _pucksOnTheTable.Remove(puck._puckValue);
         // _discard.Add(puckNumber);
-        Debug.Log(type);
         
         int tempScore;
         
@@ -150,21 +149,17 @@ public class ScoreManager : MonoBehaviour
             _roundScore += tempScore;
             SetScore(_totalScore + tempScore);
             DropPuck();
-            Debug.Log("handMultiplier");
-            return; //dropping a puck does not score points
         }
 
         if (type == HoleType.MoveHands)
         {
             _handMultiplier += 1;
             clockHand.RotateHand();
-            Debug.Log("handMultiplier");
         }
 
         if (type == HoleType.PlaceCue)
         {
             //Add function to handle placing cue here
-            Debug.Log("PlaceCue");
         }
 
         
