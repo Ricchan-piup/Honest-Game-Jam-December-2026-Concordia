@@ -79,6 +79,7 @@ public class Hole : MonoBehaviour
     public void OnClick()
     {   
         UpgradeHole();
+        StartCoroutine(HoverAnimation(_meshTransform.localScale.x, _initialScale));
     }
 
     private IEnumerator HoverAnimation(float initialScale, float targetScale)
