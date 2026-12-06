@@ -7,16 +7,21 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private CinemachineCamera tableCamera;
     [SerializeField] private CuePuck playerPuck;
-    [SerializeField] private ClickObject playerShopCursor;
+    private ClickObject _playerShopCursor;
+    private SelectHole _holeSelector;
     
     private PlayerState _currentState;
-    private PlaceableItem _currentItemToBePlaced;
+
+    [SerializeField] private GameObject bumperPrefab;
+    private PlaceableItem _itemToBePlacedInstance;
+
     
-    private enum PlayerState
+    public enum PlayerState
     {
         Playing,
         Shopping,
-        PlacingItem
+        PlacingItem,
+        ChoosingHole,
     }
     
     [SerializeField] private InputActionReference changeView;
@@ -24,6 +29,8 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         tableCamera.Priority = 1;
+        _playerShopCursor = GetComponent<ClickObject>();
+        _holeSelector = GetComponent<SelectHole>();
     }
 
     private void Update()
@@ -47,13 +54,18 @@ public class PlayerController : MonoBehaviour
                     EnterState(PlayerState.Playing);
                     break;
                 }
-                playerShopCursor.HandleUpdate();
+                _playerShopCursor.HandleUpdate();
                 break;
             }
             case PlayerState.PlacingItem:
             {
-                if (!_currentItemToBePlaced) EnterState(PlayerState.Shopping);
-                _currentItemToBePlaced.HandleUpdate();
+                if (!_itemToBePlacedInstance) EnterState(PlayerState.Shopping);
+                _itemToBePlacedInstance.HandleUpdate();
+                break;
+            }
+            case PlayerState.ChoosingHole:
+            {
+                _holeSelector.HandleUpdate();
                 break;
             }
         }
@@ -71,13 +83,18 @@ public class PlayerController : MonoBehaviour
             }
             case PlayerState.Shopping:
             {
-                playerShopCursor.HandleFixedUpdate();
+                _playerShopCursor.HandleFixedUpdate();
                 break;
             }
             case PlayerState.PlacingItem:
             {
-                if (!_currentItemToBePlaced) EnterState(PlayerState.Shopping);
-                _currentItemToBePlaced.HandleFixedUpdate();
+                if (!_itemToBePlacedInstance) EnterState(PlayerState.Shopping);
+                _itemToBePlacedInstance.HandleFixedUpdate();
+                break;
+            }
+            case PlayerState.ChoosingHole:
+            {
+                _holeSelector.HandleFixedUpdate();
                 break;
             }
         }
@@ -89,7 +106,7 @@ public class PlayerController : MonoBehaviour
         tableCamera.Priority = 1;
     }
 
-    private void EnterState(PlayerState newState)
+    public void EnterState(PlayerState newState)
     {
         _currentState = newState;
         switch (newState) 
@@ -111,12 +128,31 @@ public class PlayerController : MonoBehaviour
                 tableCamera.Priority = 1;
                 break;
             }
+
+            case PlayerState.ChoosingHole:
+            {
+                tableCamera.Priority = 1;
+                break;
+            }
         }
     }
     
-    public void BuyItem(GameObject item)
+    public void BuyItem(ShopItem.ShopItemType itemType)
     {
-        _currentItemToBePlaced = Instantiate(item).GetComponent<PlaceableItem>();
-        EnterState(PlayerState.PlacingItem);
+        switch (itemType)
+        {
+            case ShopItem.ShopItemType.Bumper :
+            {
+                _itemToBePlacedInstance = Instantiate(bumperPrefab).GetComponent<PlaceableItem>();
+                EnterState(PlayerState.PlacingItem);
+                break;
+            }
+
+            case ShopItem.ShopItemType.HoleUpgrade:
+            {
+                EnterState(PlayerState.ChoosingHole);
+                break;
+            }
+        }
     }
 }
