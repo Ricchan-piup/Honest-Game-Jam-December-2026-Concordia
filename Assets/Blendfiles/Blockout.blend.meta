@@ -107,6 +107,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Untextured
+    second: {fileID: 2100000, guid: 0c6465444adce094cbe5f5ecdead770e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Vase
     second: {fileID: 2100000, guid: 1d28e67a94b2d730988faa5e08b11bfa, type: 2}
   - first:
@@ -149,6 +154,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: bookshelf
     second: {fileID: 2100000, guid: 3add9fefc1f84e413bb4d993efc7e929, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: carpet2
+    second: {fileID: 2100000, guid: cf7792168d1683b4a8dba27488f31299, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: carpetrect
+    second: {fileID: 2100000, guid: 9d435d2c41c13164bbad842be7604146, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
