@@ -25,10 +25,8 @@ public class PlaceableItem : MonoBehaviour
 
     public void HandleFixedUpdate()
     {
+        if (!transform) return;
         var direction = _playerCamera.ScreenPointToRay(Mouse.current.position.ReadValue()).direction*10000f;
-        
-        Debug.DrawRay(_playerCamera.transform.position, direction);
-        
         if (!Physics.Raycast(_playerCamera.transform.position, direction, out var hitInfo, 10000f, _tableSurfaceLayer))
         {
             Debug.Log("Not hitting!");

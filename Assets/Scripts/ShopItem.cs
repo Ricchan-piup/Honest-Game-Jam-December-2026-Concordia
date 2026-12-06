@@ -6,20 +6,31 @@ using UnityEngine.InputSystem;
 
 public class ShopItem : MonoBehaviour
 {
-    [SerializeField] private GameObject placeableItemPreview;
-    [SerializeField] private String itemName;
+    [SerializeField] private ShopItemType itemType;
     [SerializeField] private float hoverScale;
     private Transform _meshTransform;
     private float _initialScale;
     
-
-    [SerializeField] private UnityEvent<GameObject> onClick;
+    public enum ShopItemType
+    {
+        Bumper,
+        HoleUpgrade
+    }
+    private UnityEvent<ShopItemType> _onPurchase = new UnityEvent<ShopItemType>();
 
     public void Start()
     {
         _meshTransform = transform.parent.GetComponentInChildren<MeshRenderer>().transform;
         _initialScale = _meshTransform.localScale.x;
         Debug.Log(transform);
+        
+        if (!Camera.main)
+        {
+            Debug.LogError("player has not loaded yet");
+            return;
+        }
+        var playerController = Camera.main.GetComponent<PlayerController>();
+        _onPurchase.AddListener(playerController.BuyItem);
     }
     
     public void OnHoverEnter()
@@ -36,8 +47,7 @@ public class ShopItem : MonoBehaviour
     
     public void OnClick()
     {   
-        Debug.Log(placeableItemPreview);
-        onClick?.Invoke(placeableItemPreview);
+        _onPurchase?.Invoke(itemType);
     }
 
     private IEnumerator HoverAnimation(float initialScale, float targetScale)

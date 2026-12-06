@@ -40,8 +40,6 @@ public class ClickObject : MonoBehaviour
                 _currentTarget.OnHoverEnter();
             }
         }
-        
-
     }
     
 }

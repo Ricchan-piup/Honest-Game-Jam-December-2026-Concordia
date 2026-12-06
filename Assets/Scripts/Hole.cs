@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,10 +12,15 @@ public class Hole : MonoBehaviour
     [SerializeField] private int holeID;
     [SerializeField] private Material baseMaterial;
     [SerializeField] private Material multiplierMaterial;
+
+    private Transform _meshTransform;
+    private float _hoverScale = 1.5f;
+    private float _initialScale = 1f;
     
     private void Start()
     {
         Debug.Log(holeType);
+        _meshTransform = GetComponentInChildren<MeshRenderer>().transform;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -33,7 +39,7 @@ public class Hole : MonoBehaviour
 
     public void SetIsMultiplier(bool isMultiplier)
     {
-        var rd = GetComponent<Renderer>();
+        var rd = GetComponentInChildren<Renderer>();
 
         if (isMultiplier)
         {
@@ -51,6 +57,41 @@ public class Hole : MonoBehaviour
     {
         return holeID;
     }
+
+    public void UpgradeHole()
+    {
+        Debug.Log("Hole was upgraded!");
+    }
     
+    
+    public void OnHoverEnter()
+    {
+        StopAllCoroutines();
+        StartCoroutine(HoverAnimation(_meshTransform.localScale.x, _hoverScale));
+    }
+
+    public void OnHoverExit()
+    {
+        StopAllCoroutines();
+        StartCoroutine(HoverAnimation(_meshTransform.localScale.x, _initialScale));
+    }
+    
+    public void OnClick()
+    {   
+        UpgradeHole();
+    }
+
+    private IEnumerator HoverAnimation(float initialScale, float targetScale)
+    {
+        var progress = 0f;
+        while (progress < 1)
+        {
+            var newScale = Mathf.Lerp(initialScale, targetScale, progress);
+            _meshTransform.localScale = new Vector3(newScale, newScale, newScale);
+            progress += Time.deltaTime / 0.2f;
+            yield return new WaitForFixedUpdate();
+        }
+        _meshTransform.localScale = new Vector3(targetScale, targetScale, targetScale);
+    }
     
 }
