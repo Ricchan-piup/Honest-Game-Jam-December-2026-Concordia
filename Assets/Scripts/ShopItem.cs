@@ -13,11 +13,17 @@ public class ShopItem : MonoBehaviour
     [SerializeField] private String description;
     private Transform _meshTransform;
     private float _initialScale;
+
+    [SerializeField] private TextMeshPro priceLabel;
+    [SerializeField] private TextMeshPro descLabel;
     
     public enum ShopItemType
     {
         Bumper,
-        HoleUpgrade
+        HoleToken,
+        HoleScore,
+        HoleMultiplier
+        AddToken,
     }
     private UnityEvent<ShopItem> _onPurchase = new UnityEvent<ShopItem>();
 
