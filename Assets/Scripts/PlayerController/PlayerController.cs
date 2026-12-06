@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private ScoreManager scoreManager;
     [SerializeField] private CinemachineCamera tableCamera;
     [SerializeField] private CuePuck playerPuck;
     private ClickObject _playerShopCursor;
@@ -14,7 +16,6 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private GameObject bumperPrefab;
     private PlaceableItem _itemToBePlacedInstance;
-
     
     public enum PlayerState
     {
@@ -137,9 +138,14 @@ public class PlayerController : MonoBehaviour
         }
     }
     
-    public void BuyItem(ShopItem.ShopItemType itemType)
+    public void BuyItem(ShopItem shopItem)
     {
-        switch (itemType)
+        if (shopItem.price > scoreManager.GetScore()) return;
+        
+        shopItem.IncreasePrice();
+        scoreManager.SetScore(scoreManager.GetScore() - shopItem.price);
+        
+        switch (shopItem.itemType)
         {
             case ShopItem.ShopItemType.Bumper :
             {
