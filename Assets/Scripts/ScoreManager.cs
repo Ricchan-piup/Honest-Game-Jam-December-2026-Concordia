@@ -37,6 +37,7 @@ public class ScoreManager : MonoBehaviour
 
     void Start()
     {
+        _currentHand = new List<PuckData>(startingHand);
         _pucksOnTheTable = new List<PuckData>();
         // _discard = new List<PuckData>();
         ResetGame();
@@ -45,33 +46,16 @@ public class ScoreManager : MonoBehaviour
 
     private IEnumerator InitializeRound()
     {
-        Debug.Log(startingHand.Count);
-        Debug.Log(_currentHand.Count);
-        yield return new WaitForSeconds(initialPuckNumberOnTheTable * 0.1f + 0.5f);
         for (int i=0; i<initialPuckNumberOnTheTable; i++)
         {
             DropPuck();
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(0.2f);
         }
     }
     
-    private IEnumerator StartHand()
-    {
-        for (int i = 0; i < startingHand.Count; i++)
-        {
-            CreateHandPuck(startingHand[i]);
-            yield return new WaitForSeconds(0.1f);
-        }
-    }
     private void DropPuck()
     {
-        Debug.Log("currentHand.Count: " + _currentHand.Count);
         // add logic for when no pucks left in the hand
-        if (_currentHand.Count == 0)
-        {
-            Debug.Log("No pucks left in the hand to drop.");
-            return;
-        }
         var puckIndex = Random.Range(0, _currentHand.Count);
         var currentPuck = _currentHand[puckIndex];
         ScoringPuck newPuck = Instantiate(puckPrefab, spawnPosition, Quaternion.identity).GetComponent<ScoringPuck>();
@@ -89,17 +73,12 @@ public class ScoreManager : MonoBehaviour
         goToHand.Invoke(puck);
     }
 
-    private void CreateHandPuck(PuckData puck)
-    {
-        _currentHand.Add(puck);
-        goToHand.Invoke(puck);
-    }
-
     private void ResetGame()
     {
-        _currentHand = new List<PuckData>();
-        StartCoroutine(StartHand());
-        
+        foreach (var puck in startingHand)
+        {
+            _currentHand.Add(puck);
+        }
         _totalScore = 0;
         ResetRound();
         UpdateScore();
@@ -157,7 +136,7 @@ public class ScoreManager : MonoBehaviour
             tempScore = puckNumber;
         }
         
-        //CapturePuck(puck._puckValue);
+        CapturePuck(puck._puckValue);
         
         _totalScore += tempScore;
         _roundScore += tempScore;
