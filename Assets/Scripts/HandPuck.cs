@@ -33,13 +33,12 @@ public class HandPuck : MonoBehaviour
 
     public IEnumerator RemovePuckAnimation()
     {
-        Debug.Log("Removing puck: " + _puckData.puckValue);
         var startScale = transform.localScale;
         var targetPosition = transform.position + new Vector3(0, 0.1f, 0);
         var progress = 0f;
         while (progress < 1)
         {
-            //transform.position = Vector3.Lerp(transform.position, targetPosition, progress);
+            transform.position = Vector3.Lerp(transform.position, targetPosition, progress);
             transform.localScale = startScale * Mathf.Sqrt(1 - progress);
             progress += Time.fixedDeltaTime/0.5f;
             yield return new WaitForFixedUpdate();
@@ -49,7 +48,6 @@ public class HandPuck : MonoBehaviour
 
     public IEnumerator PuckGoDownAnimation(Vector3 targetPosition)
     {
-        Debug.Log("Puck going down: " + _puckData.puckValue);
         yield return new WaitForSeconds(0.5f);
         var startScale = transform.localScale;
         var progress = 0f;
