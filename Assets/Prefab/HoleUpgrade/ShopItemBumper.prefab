@@ -99,6 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24a39af5f7b6db747bf66ccab5fe5c14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Clickable
+  price: 5
   itemType: 1
   hoverScale: 1.5
 --- !u!1 &6150455727628080798

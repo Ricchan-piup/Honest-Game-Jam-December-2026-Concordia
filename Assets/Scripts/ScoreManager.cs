@@ -138,14 +138,23 @@ public class ScoreManager : MonoBehaviour
         
         CapturePuck(puck._puckValue);
         
-        _totalScore += tempScore;
         _roundScore += tempScore;
-        
+        SetScore(_totalScore + tempScore);
+    }
+
+    void UpdateScore()
+    {
+        uiText.text = _totalScore.ToString();
+    }
+
+    public void SetScore(int newScore)
+    {
+        _totalScore = newScore;
         UpdateScore();
     }
 
-    private void UpdateScore()
+    public int GetScore()
     {
-        uiText.text = _totalScore.ToString();
+        return _totalScore;
     }
 }

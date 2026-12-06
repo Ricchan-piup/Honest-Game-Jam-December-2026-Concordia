@@ -2416,6 +2416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 855b78daa215c83498be578ce675e810, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  scoreManager: {fileID: 1413973312}
   tableCamera: {fileID: 1871904772}
   playerPuck: {fileID: 1116816820}
   bumperPrefab: {fileID: 2458885583330052046, guid: 7b41fc80ca52f18488c3a8c9dbd7addc, type: 3}

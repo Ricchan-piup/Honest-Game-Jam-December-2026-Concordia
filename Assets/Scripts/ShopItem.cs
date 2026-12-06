@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 
 public class ShopItem : MonoBehaviour
 {
-    [SerializeField] private ShopItemType itemType;
+    public int price;
+    public ShopItemType itemType;
     [SerializeField] private float hoverScale;
     private Transform _meshTransform;
     private float _initialScale;
@@ -16,7 +17,7 @@ public class ShopItem : MonoBehaviour
         Bumper,
         HoleUpgrade
     }
-    private UnityEvent<ShopItemType> _onPurchase = new UnityEvent<ShopItemType>();
+    private UnityEvent<ShopItem> _onPurchase = new UnityEvent<ShopItem>();
 
     public void Start()
     {
@@ -47,7 +48,7 @@ public class ShopItem : MonoBehaviour
     
     public void OnClick()
     {   
-        _onPurchase?.Invoke(itemType);
+        _onPurchase?.Invoke(this);
     }
 
     private IEnumerator HoverAnimation(float initialScale, float targetScale)
@@ -61,6 +62,11 @@ public class ShopItem : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
         _meshTransform.localScale = new Vector3(targetScale, targetScale, targetScale);
+    }
+
+    public void IncreasePrice()
+    {
+        price += 5;
     }
 }
 
