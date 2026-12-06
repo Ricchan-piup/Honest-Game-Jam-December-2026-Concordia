@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -23,9 +24,11 @@ public class PlayerController : MonoBehaviour
         Shopping,
         PlacingItem,
         ChoosingHole,
+        GameOver
     }
     
     [SerializeField] private InputActionReference changeView;
+    [SerializeField] private InputActionReference restartGame;
 
     private void Start()
     {
@@ -69,12 +72,23 @@ public class PlayerController : MonoBehaviour
                 _holeSelector.HandleUpdate();
                 break;
             }
+            case PlayerState.GameOver:
+            {
+                if (restartGame.action.WasPressedThisFrame())
+                {
+                    string currentSceneName = SceneManager.GetActiveScene().name;
+                    SceneManager.LoadScene(currentSceneName);
+                }
+                break;
+            }
         }
     }
     
     
     private void FixedUpdate()
     {
+        if (scoreManager.CheckGameOver()) EnterState(PlayerState.GameOver);
+        
         switch (_currentState)
         {
             case PlayerState.Playing:
@@ -96,6 +110,10 @@ public class PlayerController : MonoBehaviour
             case PlayerState.ChoosingHole:
             {
                 _holeSelector.HandleFixedUpdate();
+                break;
+            }
+            case PlayerState.GameOver:
+            {
                 break;
             }
         }
@@ -133,6 +151,10 @@ public class PlayerController : MonoBehaviour
             case PlayerState.ChoosingHole:
             {
                 tableCamera.Priority = 1;
+                break;
+            }
+            case PlayerState.GameOver:
+            {
                 break;
             }
         }
