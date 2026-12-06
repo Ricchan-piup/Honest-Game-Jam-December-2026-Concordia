@@ -37,11 +37,11 @@ public class Hole : MonoBehaviour
         }
     }
 
-    public void SetIsMultiplier(bool isMultiplier)
+    public void SetIsMultiplier(bool newIsMultiplier)
     {
         var rd = GetComponentInChildren<Renderer>();
 
-        if (isMultiplier)
+        if (newIsMultiplier)
         {
             rd.material = multiplierMaterial;
         }
@@ -50,7 +50,7 @@ public class Hole : MonoBehaviour
             rd.material = baseMaterial;
         }
         
-        this.isMultiplier = isMultiplier;
+        this.isMultiplier = newIsMultiplier;
     }
 
     public int GetHoleID()
