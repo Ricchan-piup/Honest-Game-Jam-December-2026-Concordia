@@ -99,24 +99,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24a39af5f7b6db747bf66ccab5fe5c14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Clickable
-  placeableItemPreview: {fileID: 2458885583330052046, guid: 7b41fc80ca52f18488c3a8c9dbd7addc, type: 3}
+  price: 10
   itemType: 0
   hoverScale: 1.5
-  onPurchase:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2858355544648246803, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &6150455727628080798
 GameObject:
   m_ObjectHideFlags: 0
