@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using GameAudioScriptingEssentials;
 using Unity.VisualScripting;
 using UnityEngine;
 using MoreMountains.Feedbacks;
@@ -14,6 +15,8 @@ public class ClockHand : MonoBehaviour
     private float _targetRotationY;
 
     [SerializeField] private float animationDuration;
+    
+    [SerializeField] private AudioClipRandomizer movementSound;
 
     public MMF_Player ClockFeedback;
 
@@ -42,6 +45,7 @@ public class ClockHand : MonoBehaviour
     {
         StartCoroutine(AnimateClockHand());
         ClockFeedback.PlayFeedbacks();
+        movementSound.PlaySFX();
     }
     
     private IEnumerator AnimateClockHand()

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using GameAudioScriptingEssentials;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,6 +13,9 @@ public class Hole : MonoBehaviour
     [SerializeField] private int holeID;
     [SerializeField] private Material baseMaterial;
     [SerializeField] private Material multiplierMaterial;
+    
+    [SerializeField] private AudioClipRandomizer hitSound;
+    [SerializeField] private AudioClipRandomizer multiplayerSound;
 
     private Transform _meshTransform;
     private float _hoverScale = 1.5f;
@@ -20,7 +24,7 @@ public class Hole : MonoBehaviour
     private void Start()
     {
         Debug.Log(holeType);
-        _meshTransform = GetComponentInChildren<MeshRenderer>().transform;
+        // _meshTransform = GetComponentInChildren<MeshRenderer>().transform;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -34,6 +38,7 @@ public class Hole : MonoBehaviour
             var scoringPuck = other.GetComponentInParent<ScoringPuck>();
             onScore?.Invoke(scoringPuck, holeType, isMultiplier);
             scoringPuck.Score(transform.position);
+            hitSound.PlaySFX();
         }
     }
 
@@ -44,6 +49,7 @@ public class Hole : MonoBehaviour
         if (newIsMultiplier)
         {
             rd.material = multiplierMaterial;
+            multiplayerSound.PlaySFX();
         }
         else
         {

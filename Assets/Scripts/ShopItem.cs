@@ -7,18 +7,25 @@ using UnityEngine.InputSystem;
 
 public class ShopItem : MonoBehaviour
 {
+    [SerializeField] private TextMeshPro priceLabel;
+    [SerializeField] private TextMeshPro descLabel;
     public int price;
     public ShopItemType itemType;
     [SerializeField] private float hoverScale;
     [SerializeField] private String description;
     private Transform _meshTransform;
     private float _initialScale;
+
     
     public enum ShopItemType
     {
         Bumper,
-        HoleUpgrade
-    }
+        HoleUpgrade,
+        HoleToken,
+        HoleScore,
+        HoleMultiplier,
+        AddToken,
+    };
     private UnityEvent<ShopItem> _onPurchase = new UnityEvent<ShopItem>();
 
     public void Start()
