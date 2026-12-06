@@ -24,7 +24,7 @@ public class Hole : MonoBehaviour
     private void Start()
     {
         Debug.Log(holeType);
-        _meshTransform = GetComponentInChildren<MeshRenderer>().transform;
+        // _meshTransform = GetComponentInChildren<MeshRenderer>().transform;
     }
 
     private void OnTriggerEnter(Collider other)

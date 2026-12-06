@@ -2697,6 +2697,7 @@ MonoBehaviour:
   playerPuck: {fileID: 1116816820}
   bumperPrefab: {fileID: 2458885583330052046, guid: 7b41fc80ca52f18488c3a8c9dbd7addc, type: 3}
   changeView: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  restartGame: {fileID: -1919145057186492251, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &606681797
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5510,6 +5511,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6de0d0390ccd25546a261f96910fbd97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hole
+--- !u!223 &1408421129 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 4015356978832032713, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+  m_PrefabInstance: {fileID: 1413973311}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1413973311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5532,7 +5538,7 @@ PrefabInstance:
       objectReference: {fileID: 6835082433386442106, guid: 68f43b9617006b34da545b0acf98f0fa, type: 3}
     - target: {fileID: 1571549167190417104, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.46499
+      value: -1.371
       objectReference: {fileID: 0}
     - target: {fileID: 1571549167190417104, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5540,7 +5546,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1571549167190417104, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.3872
+      value: -8.281
       objectReference: {fileID: 0}
     - target: {fileID: 1571549167190417104, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5578,6 +5584,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4653554659547574204, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: m_Name
+      value: GameOverBackgroundPrefab
+      objectReference: {fileID: 0}
     - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: uiText
       value: 
@@ -5592,8 +5602,12 @@ PrefabInstance:
       objectReference: {fileID: 1278913413}
     - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: spawnPosition.y
-      value: 0.1
+      value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
+      propertyPath: gameOverBackground
+      value: 
+      objectReference: {fileID: 1408421129}
     - target: {fileID: 5264072130864660185, guid: 51c272bfff5de544ab37a6e034475184, type: 3}
       propertyPath: startingHand.Array.size
       value: 5
@@ -6559,8 +6573,8 @@ Transform:
   m_GameObject: {fileID: 1739909208}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.70710576, z: -0, w: 0.70710784}
-  m_LocalPosition: {x: -1.4540004, y: 0.512, z: -8.328}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -1.4540004, y: 0.881, z: -8.328}
+  m_LocalScale: {x: 1, y: 0.43, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1091198584}
