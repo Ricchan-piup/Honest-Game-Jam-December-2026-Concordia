@@ -2,13 +2,18 @@ using System;
 using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using Microsoft.Unity.VisualStudio.Editor;
 using TMPro;
 using UnityEngine.Events;
+using UnityEngine.Rendering;
+using UnityEngine.UIElements;
+using Image = UnityEngine.UI.Image;
 using Random = UnityEngine.Random;
 
 
 public class ScoreManager : MonoBehaviour
 {
+    [SerializeField] private Canvas gameOverBackground;
     [SerializeField] private TextMeshPro uiText;
     [SerializeField] private GameObject puckPrefab;
     [SerializeField] private Vector3 spawnPosition = new Vector3 (0f, 1f, 0f);
@@ -22,6 +27,8 @@ public class ScoreManager : MonoBehaviour
     private int _roundScore;
     private int _totalScore;
     private int _handMultiplier; //changes every time the hand moves forward
+    private float _gameOverTimer;
+    private float _timeBeforeGameOver;
 
     private const int BaseScore = 5;
     public enum HoleType {
@@ -37,11 +44,15 @@ public class ScoreManager : MonoBehaviour
 
     void Start()
     {
+        gameOverBackground.gameObject.SetActive(false);
         _currentHand = new List<PuckData>(startingHand);
         _pucksOnTheTable = new List<PuckData>();
         // _discard = new List<PuckData>();
         ResetGame();
         StartCoroutine(InitializeRound());
+        
+        _timeBeforeGameOver = 1f;
+        _gameOverTimer = 1f;
     }
 
     private IEnumerator InitializeRound()
@@ -51,6 +62,24 @@ public class ScoreManager : MonoBehaviour
             DropPuck();
             yield return new WaitForSeconds(0.2f);
         }
+    }
+
+    public bool CheckGameOver()
+    {
+        Debug.Log(_pucksOnTheTable.Count);
+        if (_gameOverTimer < 0f)
+        {
+            gameOverBackground.gameObject.SetActive(true);
+            return true;
+        }
+        
+        if (_pucksOnTheTable.Count == 0) _gameOverTimer -= Time.fixedDeltaTime;
+        else
+        {
+            _gameOverTimer = _timeBeforeGameOver;
+        }
+
+        return false;
     }
     
     private void DropPuck()
@@ -99,7 +128,7 @@ public class ScoreManager : MonoBehaviour
     public void ScorePoints(ScoringPuck puck, HoleType type, bool isMultiplierHole)
     {
         int puckNumber = puck.GetPuckValue();
-        // _pucksOnTheTable.Remove(puckNumber);
+        _pucksOnTheTable.Remove(puck._puckValue);
         // _discard.Add(puckNumber);
         Debug.Log(type);
 
