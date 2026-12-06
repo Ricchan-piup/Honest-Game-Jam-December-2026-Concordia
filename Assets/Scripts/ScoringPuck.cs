@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using GameAudioScriptingEssentials;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
@@ -10,7 +11,7 @@ public class ScoringPuck : MonoBehaviour
 {
     [SerializeField] Material[] materials;
     [SerializeField] private float initialForceMultiplier;
-    
+    [SerializeField] AudioClipRandomizer hitSound;
     
     public PuckData _puckValue;
     
@@ -77,6 +78,14 @@ public class ScoringPuck : MonoBehaviour
         if (other.CompareTag("ClockHand"))
         {
             IncrementPuckValue();
+        }
+    }
+    
+    private void OnCollisionEnter(Collision other)
+    {
+        if(hitSound != null)
+        {
+            hitSound.PlaySFX();
         }
     }
     
