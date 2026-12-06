@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ee00c9f24b3bc44976a64350dcfbd6, type: 3}
+  m_Name: PuckHit
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioScriptingEssentials.AudioRandomizerContainer
+  _audioClips:
+  - {fileID: 8300000, guid: 4b3ca5ca223f3898cb0eafde6681dc8e, type: 3}
+  - {fileID: 8300000, guid: 8a120f2973acc7404833fbe3d52113eb, type: 3}
+  - {fileID: 8300000, guid: 2599fddaca3d01f4998e6f88020a36eb, type: 3}
+  _mixerGroup: {fileID: 0}
+  _noRepeats: 1
+  _randomPitch: 1
+  _minPitch: 0.8
+  _maxPitch: 1.2
+  _volume: 1
+  _loop: 0
+  _priority: 128
+  _stereoPan: 0
+  _spatialBlend: 0

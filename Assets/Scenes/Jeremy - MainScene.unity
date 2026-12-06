@@ -296,7 +296,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: fa7ac98c3f0efe64bad98da0eb4a60a3, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -728,7 +728,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4623866888472994032, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
       propertyPath: cueLineScale
-      value: 0.001
+      value: 0.0005
       objectReference: {fileID: 0}
     - target: {fileID: 4623866888472994032, guid: 79eab743fde153f48b2d699fcb6cacde, type: 3}
       propertyPath: visualCueWidth
@@ -1285,14 +1285,14 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 937981262}
   - {fileID: 1809413318}
   - {fileID: 1469535283}
   - {fileID: 315683937}
   - {fileID: 1407208114}
   - {fileID: 1338410701}
-  - {fileID: 937981262}
-  - {fileID: 1278913417}
   - {fileID: 1522203688}
+  - {fileID: 1278913417}
   - {fileID: 1780100520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2714,7 +2714,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: df30faea33ddf7a5b92b8ef94ed20663, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -4336,7 +4336,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 9d49f2c6e3f7b3fea91f921cbc95d8cb, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -7136,7 +7136,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e8dda8714ff4b5e219eb4a0ef25d88fe, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -7296,7 +7296,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f82aefa776c91db9bbd414097e5e79c6, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0

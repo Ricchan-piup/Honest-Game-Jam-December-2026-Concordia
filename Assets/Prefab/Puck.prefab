@@ -192,6 +192,7 @@ GameObject:
   - component: {fileID: 6920858474430356496}
   - component: {fileID: -5860209491953191831}
   - component: {fileID: 4308605572872273614}
+  - component: {fileID: 8282311836918761570}
   m_Layer: 0
   m_Name: Puck
   m_TagString: ScoringPuck
@@ -232,6 +233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScoringPuck
   materials: []
   initialForceMultiplier: 2
+  hitSound: {fileID: 8282311836918761570}
   _puckValue:
     puckValue: 1
     puckMat: 0
@@ -262,6 +264,31 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &8282311836918761570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6835082433386442106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d582541dd1aa69c459a6a8f1cae8ff08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioScriptingEssentials.AudioClipRandomizer
+  _arcObj: {fileID: 11400000, guid: 551edf033861c4498a3062041c68af6b, type: 2}
+  _audioClips: []
+  _mixerGroup: {fileID: -3165942800488051908, guid: 7e984f512e89b60468e829489e8883e3, type: 2}
+  _overrideArcSettings: 1
+  _noRepeats: 1
+  _randomPitch: 1
+  _minPitch: 0.5
+  _maxPitch: 1.5
+  _volume: 0.48
+  _loop: 0
+  _priority: 128
+  _stereoPan: 0
+  _spatialBlend: 1
 --- !u!1 &7689349833670893296
 GameObject:
   m_ObjectHideFlags: 0
