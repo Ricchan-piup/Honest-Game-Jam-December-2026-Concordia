@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 4292695959868924936}
   - component: {fileID: 7324502486969886170}
   - component: {fileID: 2484626896715754141}
+  - component: {fileID: 357725752769627693}
+  - component: {fileID: 1138905652214564937}
   m_Layer: 8
   m_Name: Hole
   m_TagString: Untagged
@@ -91,6 +93,58 @@ MonoBehaviour:
   holeID: 0
   baseMaterial: {fileID: 2100000, guid: 1369656aa7edf0c49bfde2aaeec70ec3, type: 2}
   multiplierMaterial: {fileID: 2100000, guid: 0cf5469c89ccbaa479d0c6dfb7ad0988, type: 2}
+  hitSound: {fileID: 357725752769627693}
+  multiplayerSound: {fileID: 1138905652214564937}
+--- !u!114 &357725752769627693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072252920634875044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d582541dd1aa69c459a6a8f1cae8ff08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioScriptingEssentials.AudioClipRandomizer
+  _arcObj: {fileID: 11400000, guid: 0a492728f54b8e3eb8c6d8530a7bb88c, type: 2}
+  _audioClips: []
+  _mixerGroup: {fileID: -3165942800488051908, guid: 7e984f512e89b60468e829489e8883e3, type: 2}
+  _overrideArcSettings: 1
+  _noRepeats: 1
+  _randomPitch: 1
+  _minPitch: 0.5
+  _maxPitch: 1.5
+  _volume: 1
+  _loop: 0
+  _priority: 128
+  _stereoPan: 0
+  _spatialBlend: 0
+--- !u!114 &1138905652214564937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072252920634875044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d582541dd1aa69c459a6a8f1cae8ff08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioScriptingEssentials.AudioClipRandomizer
+  _arcObj: {fileID: 11400000, guid: 2b17b2bc2a6adf743a51093ac3c4a16d, type: 2}
+  _audioClips: []
+  _mixerGroup: {fileID: -3165942800488051908, guid: 7e984f512e89b60468e829489e8883e3, type: 2}
+  _overrideArcSettings: 1
+  _noRepeats: 1
+  _randomPitch: 1
+  _minPitch: 0.5
+  _maxPitch: 1.5
+  _volume: 1
+  _loop: 0
+  _priority: 128
+  _stereoPan: 0
+  _spatialBlend: 0
 --- !u!1 &4185327001612534407
 GameObject:
   m_ObjectHideFlags: 0

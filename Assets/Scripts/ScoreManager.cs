@@ -102,7 +102,9 @@ public class ScoreManager : MonoBehaviour
         // _pucksOnTheTable.Remove(puckNumber);
         // _discard.Add(puckNumber);
         Debug.Log(type);
-
+        
+        int tempScore;
+        
         if (puckNumber == 8)
         {
             //Add function to handle end of round/game here
@@ -111,6 +113,13 @@ public class ScoreManager : MonoBehaviour
 
         if (type == HoleType.DropPucks)
         {
+            if (isMultiplierHole) {
+                tempScore = puckNumber * _handMultiplier;
+            } else {
+                tempScore = puckNumber;
+            }
+            _roundScore += tempScore;
+            SetScore(_totalScore + tempScore);
             DropPuck();
             Debug.Log("handMultiplier");
             return; //dropping a puck does not score points
@@ -129,7 +138,7 @@ public class ScoreManager : MonoBehaviour
             Debug.Log("PlaceCue");
         }
 
-        int tempScore;
+        
         if (isMultiplierHole) {
             tempScore = puckNumber * _handMultiplier;
         } else {
