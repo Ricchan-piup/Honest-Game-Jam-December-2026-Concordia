@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -9,6 +10,7 @@ public class ShopItem : MonoBehaviour
     public int price;
     public ShopItemType itemType;
     [SerializeField] private float hoverScale;
+    [SerializeField] private String description;
     private Transform _meshTransform;
     private float _initialScale;
     
