@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 
 public class ShopItem : MonoBehaviour
 {
+    [SerializeField] private TextMeshPro priceLabel;
+    [SerializeField] private TextMeshPro descLabel;
     public int price;
     public ShopItemType itemType;
     [SerializeField] private float hoverScale;
@@ -14,17 +16,16 @@ public class ShopItem : MonoBehaviour
     private Transform _meshTransform;
     private float _initialScale;
 
-    [SerializeField] private TextMeshPro priceLabel;
-    [SerializeField] private TextMeshPro descLabel;
     
     public enum ShopItemType
     {
         Bumper,
+        HoleUpgrade,
         HoleToken,
         HoleScore,
-        HoleMultiplier
+        HoleMultiplier,
         AddToken,
-    }
+    };
     private UnityEvent<ShopItem> _onPurchase = new UnityEvent<ShopItem>();
 
     public void Start()

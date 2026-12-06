@@ -1338,6 +1338,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HoleUpgrade (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7784364730533239679, guid: c149228610120bf4c906841c779cad71, type: 3}
+      propertyPath: itemType
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8591391101173484725, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5
@@ -1352,7 +1356,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8591391101173484725, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -42.674
+      value: -42.425
       objectReference: {fileID: 0}
     - target: {fileID: 8591391101173484725, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1360,7 +1364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8591391101173484725, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -39.015
+      value: -39.264
       objectReference: {fileID: 0}
     - target: {fileID: 8591391101173484725, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1670,6 +1674,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HoleUpgrade (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7784364730533239679, guid: c149228610120bf4c906841c779cad71, type: 3}
+      propertyPath: itemType
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8591391101173484725, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5
@@ -1747,6 +1755,10 @@ PrefabInstance:
     - target: {fileID: 2458885583330052046, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_Name
       value: HoleUpgrade (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7784364730533239679, guid: c149228610120bf4c906841c779cad71, type: 3}
+      propertyPath: itemType
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8591391101173484725, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_LocalScale.x
@@ -5327,6 +5339,10 @@ PrefabInstance:
     - target: {fileID: 2458885583330052046, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_Name
       value: HoleUpgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 7784364730533239679, guid: c149228610120bf4c906841c779cad71, type: 3}
+      propertyPath: itemType
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8591391101173484725, guid: c149228610120bf4c906841c779cad71, type: 3}
       propertyPath: m_LocalScale.x
