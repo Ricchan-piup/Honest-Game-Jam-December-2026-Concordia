@@ -142,9 +142,8 @@ public class PlayerController : MonoBehaviour
     {
         if (shopItem.price > scoreManager.GetScore()) return;
         
-        shopItem.IncreasePrice();
         scoreManager.SetScore(scoreManager.GetScore() - shopItem.price);
-        
+        shopItem.IncreasePrice();
         switch (shopItem.itemType)
         {
             case ShopItem.ShopItemType.Bumper :
