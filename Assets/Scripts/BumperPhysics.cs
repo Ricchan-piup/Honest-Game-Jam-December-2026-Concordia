@@ -1,10 +1,12 @@
 using System;
+using GameAudioScriptingEssentials;
 using UnityEngine;
 
 public class BumperPhysics : MonoBehaviour
 {
     [SerializeField] private float explosionForce;
     [SerializeField] private float explosionRadius;
+    [SerializeField] private AudioClipRandomizer hitSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,6 +25,7 @@ public class BumperPhysics : MonoBehaviour
         {
            var rb = collision.collider.gameObject.GetComponentInParent<Rigidbody>();
            rb.AddExplosionForce(explosionForce, transform.position, explosionRadius);
+           hitSound.PlaySFX();
         }
     }
 }

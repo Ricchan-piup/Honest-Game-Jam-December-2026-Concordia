@@ -16,11 +16,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4b3ca5ca223f3898cb0eafde6681dc8e, type: 3}
   - {fileID: 8300000, guid: 8a120f2973acc7404833fbe3d52113eb, type: 3}
   - {fileID: 8300000, guid: 2599fddaca3d01f4998e6f88020a36eb, type: 3}
-  _mixerGroup: {fileID: 0}
+  _mixerGroup: {fileID: -3165942800488051908, guid: 7e984f512e89b60468e829489e8883e3, type: 2}
   _noRepeats: 1
   _randomPitch: 1
-  _minPitch: 0.8
-  _maxPitch: 1.2
+  _minPitch: 0.95
+  _maxPitch: 1.05
   _volume: 1
   _loop: 0
   _priority: 128
